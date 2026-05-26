@@ -1,0 +1,365 @@
+/* =========================================================================
+/* =========================================================================
+   --- VARIABLES GLOBALES Y PALETA DE COLORES ---
+   ========================================================================= */
+   :root {
+    --negro-profundo: #050505;
+    --gris-oscuro: #121212;
+    --rojo-sangre: #8b0000;
+    --rojo-neon: #18f55a; 
+    --blanco-hueso: #e0e0e0;
+}
+
+body {
+    background-color: var(--negro-profundo);
+    color: var(--blanco-hueso);
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0; 
+    padding: 0;
+    overflow-x: hidden;
+    /*aqui colocamos la imagen de fondo de pantalla de la pagina*/
+    /* Indicamos la ruta de tu imagen guardada */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),url('isologoOriginal.png');
+    
+    /* la imagen cubra toda la pantalla sin importar el tamaño del monitor o celular */
+    background-size: cover;
+
+    /* Centrar la imagen */
+    background-position: center;
+
+    /* Clave: el fondo se quede quieto mientras el usuario hace scroll para leer los mitos */
+    background-attachment: fixed;
+
+    /* Evita que la imagen se repita como mosaico si es muy chica */
+    background-repeat: no-repeat;
+}
+
+.header-terror {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.titulo-principal {
+    color: #ff0000; /* Arranca en rojo directo */
+    font-size: 3rem;
+    margin: 0;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px #ff0000, 0 0 20px var(--rojo-sangre);
+    cursor: pointer;
+    /* Aplicamos la animación fija para que parpadee siempre (dura 3 segundos el ciclo) */
+    animation: cortocorticuito 3s infinite; 
+}
+
+.titulo-principal:hover {
+    color: #ff0000;
+    transform: scale(1.08);
+    text-shadow: 0 0 10px #ff0000, 0 0 20px var(--rojo-sangre);
+    animation: cortocorticuito 0.4s infinite;
+    cursor: pointer;
+}
+
+@keyframes cortocorticuito {
+    /* El cartel está encendido normal casi todo el tiempo */
+    0%, 70%, 74%, 78%, 100% { 
+        opacity: 1; 
+        text-shadow: 0 0 10px #ff0000, 0 0 20px var(--rojo-sangre);
+    }
+    /* El "fogonazo" o parpadeo de falla de luz ocurre en este pequeño tramo */
+    72%, 76% { 
+        opacity: 0.1; 
+        text-shadow: none;
+    }
+}
+
+.tagline {
+    color: #666;
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    margin-top: 15px;
+    text-transform: uppercase;
+    border-top: 1px solid #222;
+    padding-top: 10px;
+}
+
+.nav-terror {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #000;
+    border-bottom: 1px solid #111;
+}
+
+.nav-terror button {
+    background: none;
+    border: 1px solid var(--rojo-sangre);
+    color: var(--blanco-hueso);
+    padding: 10px 25px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.nav-terror button:hover {
+    background: var(--rojo-sangre);
+    color: white;
+    box-shadow: 0 0 15px var(--rojo-sangre);
+}
+
+.contenedor-principal {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 25px;
+    max-width: 1250px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.tarjeta-misterio {
+    background: var(--gris-oscuro);
+    border: 1px solid #222;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    transition: 0.3s;
+    overflow: hidden;
+    padding: 15px;
+    cursor: pointer;
+}
+
+.tarjeta-misterio:hover {
+    border-color: var(--rojo-neon);
+    box-shadow: 0 0 15px rgba(24, 245, 90, 0.1);
+}
+
+/* --- CONFIGURACIÓN DE LA MINIATURA (ACTUALIZADO CON FILTROS) --- */
+.video-thumbnail {
+    width: 100%;
+    height: 180px; 
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #222;
+    overflow: hidden;
+    
+    /* FILTRO DE TERROR: Escala de grises, oscuro y tinte sepia viejo */
+    filter: grayscale(1) brightness(0.35) sepia(0.3);
+    transition: all 0.4s ease-in-out;
+}
+
+/* --- BOTÓN DE PLAY (ACTUALIZADO CON EFECTOS) --- */
+.play-btn {
+    font-size: 2.8rem;
+    color: #ff0000; /* Forzamos rojo puro para el icono de play */
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+    opacity: 0.6;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+/* =========================================================================
+   --- ANIMACIONES AL PASAR EL MOUSE (:HOVER) EN LOS VIDEOS ---
+   ========================================================================= */
+
+/* Cuando pasás el mouse por la tarjeta, la miniatura cobra vida */
+.tarjeta-misterio:hover .video-thumbnail {
+    filter: grayscale(0) brightness(0.85) sepia(0);
+    transform: scale(1.01);
+    border-color: var(--rojo-neon);
+}
+
+/* El botón de play brilla y activa la falla de luz militar */
+.tarjeta-misterio:hover .play-btn {
+    opacity: 1;
+    transform: scale(1.15);
+    text-shadow: 0 0 15px #ff0000, 0 0 25px #ff0000;
+    animation: parpadeoMaldito 1.5s infinite alternate;
+}
+
+/* Efecto de falso contacto / parpadeo de cámara de seguridad */
+@keyframes parpadeoMaldito {
+    0%, 100% { opacity: 1; }
+    32% { opacity: 0.85; }
+    35% { opacity: 0.15; } 
+    38% { opacity: 0.9; }
+    85% { opacity: 1; }
+    92% { opacity: 0.3; }
+}
+
+.bloque-ad {
+    background: #080808;
+    border: 1px dashed #333;
+    height: 350px;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.modal-terror, .modal-container {
+    position: fixed;
+    z-index: 9999;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.92);
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+}
+
+.modal-contenido {
+    position: relative;
+    background-color: #000;
+    border: 1px solid var(--rojo-sangre);
+    padding: 30px;
+    width: 90%;
+    max-width: 550px;
+    box-shadow: 0 0 30px rgba(139, 0, 0, 0.2);
+    text-align: center;
+}
+
+.modal-contenido input, .modal-contenido textarea {
+    width: 95%;
+    padding: 10px;
+    margin-bottom: 15px;
+    background: #111;
+    border: 1px solid #333;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+}
+
+.modal-contenido button {
+    background: var(--rojo-sangre);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    transition: 0.3s;
+}
+
+.modal-contenido button:hover {
+    background: #ff0000;
+    box-shadow: 0 0 10px #ff0000;
+}
+
+.contenido-modal-video {
+    background-color: #000;
+    border: 1px solid #333;
+    padding: 10px;
+    width: 95%;
+    max-width: 900px;
+    position: relative;
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: -35px; right: 0px;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10001;
+    background: var(--rojo-sangre);
+    width: 35px; height: 35px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 4px;
+}
+
+#reloj-terror {
+    position: absolute;
+    top: 15px; right: 20px;
+    color: var(--rojo-neon);
+    font-size: 1.1rem;
+    z-index: 100;
+}
+
+.rec-dot {
+    color: red;
+    animation: parpadeo-terror 1s infinite;
+}
+
+@keyframes parpadeo-terror {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+#contenedor-frame iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+}
+
+.boton-cerrar-modal {
+    position: absolute;
+    top: 15px; right: 20px;
+    color: var(--rojo-sangre);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.footer-terror {
+    background: #000;
+    padding: 20px;
+    border-top: 1px solid #111;
+    margin-top: 5px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.online {
+    color: var(--rojo-neon);
+    font-weight: bold;
+}
+
+/* --- RESPONSIVO --- */
+@media (max-width: 768px) {
+    .contenedor-principal { grid-template-columns: 1fr; }
+    .nav-terror { flex-wrap: wrap; }
+    .nav-terror button { flex: 1 1 calc(50% - 10px); }
+    .titulo-principal { font-size: 2rem; }
+}
+
+/* --- ESTILO PUNTUAL PARA EL BOTÓN DE CONTACTO (EMAIL) --- */
+.btn-contacto {
+    display: inline-block;
+    background: var(--rojo-sangre);
+    color: var(--blanco-hueso);
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid #ff0000;
+    transition: 0.3s;
+}
+
+.btn-contacto:hover {
+    background: var(--rojo-neon);
+    color: #000;
+    box-shadow: 0 0 10px var(--rojo-neon);
+}

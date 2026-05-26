@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Del Otro Lado - Misterio y Paranormal</title>
+    <link rel="stylesheet" href="terror-style.css">
+</head>
+<body>
+
+    <header class="header-terror">
+        <div class="logo-container">
+            <h1 class="titulo-principal">DEL OTRO LADO</h1>
+        </div>
+        <p class="tagline">GLOBAL MYSTERY MONITORING NETWORK</p>
+    </header>
+    
+    <nav class="nav-terror">
+        <button onclick="cargarSeccion('portada')">INICIO</button>
+        <button onclick="cargarSeccion('mitos')">MITOS Y LEYENDAS</button>
+        <button onclick="cargarSeccion('videos')">VIDEOS</button>
+        <button onclick="cargarSeccion('audios')">AUDIOS</button>
+        <button onclick="cargarSeccion('testimonios')">TESTIMONIOS</button>
+        <button onclick="cargarSeccion('ufologia')">UFOLOGIA</button>
+    </nav>
+    
+    <div class="contenedor-principal">
+        <main id="contenido-dinamico">
+            <div class="mensaje-bienvenida">
+                <h2>Bienvenidos al umbral...</h2>
+                <p>Las últimas noticias las encontrás aquí abajo.</p>
+            </div>
+        </main>
+
+        <aside class="sidebar-publicidad">
+            <div class="bloque-ad">
+                <span>ANUNCIO</span>
+                <div id="ad-lateral">Publicidad Disponible</div>
+            </div>
+            <div class="bloque-ad">
+                <span>PATROCINIO</span>
+                <p>Tu marca aquí<br>3804-XXXXXX</p>
+            </div>
+        </aside>
+    </div>
+
+    <div id="modal-testimonio" class="modal-container" style="display: none;">
+        <div class="modal-contenido">
+            <span class="boton-cerrar-modal" onclick="cerrarFormulario()">[ X ]</span>
+            <h2>REGISTRAR HALLAZGO</h2>
+            <p>¿Qué viste "del otro lado"? No omitas detalles...</p>
+            <form id="form-testimonio">
+                <input type="text" placeholder="Tu nombre o alias" required>
+                <input type="text" placeholder="Lugar del suceso (Ej: Barrio)" required>
+                <textarea placeholder="Relata tu experiencia aquí..." required></textarea>
+                <button type="submit">ENTREGAR REPORTE</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-video" class="modal-terror" style="display: none;">
+        <div class="contenido-modal-video">
+            <span class="cerrar-modal" onclick="cerrarVideo()">&times;</span>
+            
+            <div class="interfaz-camara">
+                <span class="rec-dot">REC ●</span>
+                <span style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); color: lime; font-family: 'Courier New', monospace; font-size: 0.9rem; z-index: 1000; white-space: nowrap;">CAM_DEL_OTRO_LADO</span>
+                <span class="timestamp" id="reloj-terror">00:00:00</span>
+            </div>
+    
+            <div id="contenedor-frame">
+                </div>
+    
+            <p class="aviso-video">ADVERTENCIA: IMÁGENES SENSIBLES - ARCHIVO CONFIDENCIAL</p>
+        </div> 
+    </div>
+    
+    <div id="modal-expediente" class="modal-terror" style="display: none;">
+        <div class="contenido-modal-terror" style="max-width: 700px; border-style: double; position: relative; background: #000; padding: 20px; border: 1px solid var(--rojo-sangre);">
+            <span class="cerrar-modal" onclick="cerrarExpediente()">&times;</span>
+            <div id="cuerpo-expediente">
+                <h2 id="exp-titulo" style="text-decoration: underline;">ARCHIVO CLASIFICADO</h2>
+                <p id="exp-fecha" style="font-size: 0.8rem; color: gray;"></p>
+                <hr style="border: 0.5px dashed var(--rojo-sangre);">
+                <div id="exp-imagen-cont" style="text-align: center; margin: 15px 0;">
+                    <img id="exp-imagen" src="" style="width: 100%; max-height: 300px; object-fit: cover; border: 1px solid #333; filter: sepia(0.5);">
+                </div>
+                <div id="exp-texto" style="line-height: 1.6; text-align: justify; white-space: pre-line;"></div>
+                <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 10px;">
+                    <p style="font-size: 0.7rem; color: var(--rojo-sangre); font-weight: bold;">ESTADO: BAJO INVESTIGACIÓN</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-terror">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>DEL OTRO LADO - GLOBAL NETWORK</h4>
+                <p>Red mundial de monitoreo y archivo de fenómenos inexplicables.</p>
+            </div>
+            <div class="footer-section">
+                <h4>CENTRO DE REPORTES</h4>
+                <p>Envía tu evidencia desde cualquier parte del mundo. Reserva de identidad garantizada.</p>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=alejandronievaa@gmail.com.ar" 
+   target="_blank" 
+   class="btn-contacto">
+  ENVIAR REPORTE DE TESTIMONIO (EMAIL)
+</a>
+
+            </div>
+            <div class="footer-section">
+                <p class="copyright">© 2026 Del Otro Lado |</p>
+                <p class="estado-sistema">ESTADO DEL NODO: <span class="online">ONLINE - SINCRONIZADO</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="terror-script.js"></script>
+</body>
+</html>
